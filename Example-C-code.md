@@ -9,21 +9,20 @@ using namespace std;
 
 int main()
 {
-    rocsparse_int N = 10240;
+    rocsparse_int N   = 10240;
     rocsparse_int nnz = 256;
-    float* alpha = 10.0f;
+    float alpha       = 10.0f;
+    float tolerance   = 1e-8f;
 
     vector<rocsparse_int> hx_ind(nnz);
     vector<float> hx_val(nnz);
     vector<float> hy(N);
+
+    // Allocate memory on the device
     rocsparse_int* dx_ind;
     float* dx_val;
     float* dy;
 
-    rocsparse_handle handle;
-    rocsparse_create_handle(&handle);
-
-    // Allocate memory on the device
     hipMalloc(&dx_ind, nnz * sizeof(rocsparse_int));
     hipMalloc(&dx_val, nnz * sizeof(float));
     hipMalloc(&dy, N * sizeof(float));
@@ -31,38 +30,46 @@ int main()
     // Initial Data on CPU,
     srand(1);
 
-    for(int i = 0; i < nnz; ++i)
+    for(rocsparse_int i = 0; i < nnz; ++i)
     {
         hx_ind[i] = i * 40;
         hx_val[i] = rand() % 10 + 1; // Generate an integer number between [1, 10]
     }
 
-    for(int i = 0; i < N; ++i)
+    for(rocsparse_int i = 0; i < N; ++i)
     {
         hy[i] = rand() % 10 + 1; // Generate an integer number between [1, 10]
     }
 
-    // Save a copy in hz
-    hz = hy;
-
-    // Copy data to GPU
+    // Copy data to device
     hipMemcpy(dx_ind, hx_ind.data(), sizeof(rocsparse_int) * nnz, hipMemcpyHostToDevice);
     hipMemcpy(dx_val, hx_val.data(), sizeof(float) * nnz, hipMemcpyHostToDevice);
     hipMemcpy(dy, hy.data(), sizeof(float) * N, hipMemcpyHostToDevice);
 
+    // Initialize rocSPARSE
+    rocsparse_handle handle;
+    rocsparse_create_handle(&handle);
+
+    // Run saxpyi on device
     rocsparse_saxpyi(handle, nnz, &alpha, dx_val, dx_ind, dy, rocsparse_index_base_zero);
 
     // Copy output from device memory to host memory
-    hipMemcpy(hy.data(), dy, sizeof(float) * N, hipMemcpyDeviceToHost);
+    vector<float> result(N);
+    hipMemcpy(result.data(), dy, sizeof(float) * N, hipMemcpyDeviceToHost);
 
     // Verify rocsparse_axpyi result
     for(rocsparse_int i = 0; i < nnz; ++i)
     {
-        float cpu = hz[hx_ind[i]] + alpha * hx_val[i];
-        float error = fabs(cpu - hy[i]);
+        hy[hx_ind[i]] += alpha * hx_val[i];
+    }
+
+    float error;
+    for(rocsparse_int i = 0; i < N; ++i)
+    {
+        error = fabs(hy[i] - result[i]);
         if(error > tolerance)
         {
-            fprintf(stderr, "Error in element %d: CPU=%f, GPU=%f\n", i, cpu, hy[i]);
+            fprintf(stderr, "Error in element %d: CPU=%f, GPU=%f\n", i, hy[i], result[i]);
             break;
         }
     }
