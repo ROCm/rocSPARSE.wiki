@@ -1,0 +1,86 @@
+## Exported sparse BLAS functions
+
+## rocSPARSE includes the following auxiliary functions
+| Function name |
+| --- |
+| rocsparse\_create\_handle |
+| rocsparse\_destroy\_handle |
+| rocsparse\_add\_stream |
+| rocsparse\_set\_stream |
+| rocsparse\_get\_stream |
+| rocsparse\_set\_pointer_mode |
+| rocsparse\_get\_pointer_mode |
+| rocsparse\_get\_version |
+| rocsparse\_create\_mat\_descr |
+| rocsparse\_destroy\_mat\_descr |
+| rocsparse\_set\_mat\_index\_base |
+| rocsparse\_get\_mat\_index\_base |
+| rocsparse\_set\_mat\_type |
+| rocsparse\_get\_mat\_type |
+| rocsparse\_create\_hyb\_matrix |
+| rocsparse\_destroy\_hyb\_matrix |
+
+## rocSPARSE includes the following Level 1, 2 and conversion functions
+
+#### Level 1
+| Function | single | double | single complex | double complex | half |
+| --- | --- | --- | --- | --- | --- |
+| rocsparse\_Xaxpyi | x | x | | | |
+| rocsparse\_Xdoti | x | x | | | |
+| rocsparse\_Xgthr | x | x | | | |
+| rocsparse\_Xgthrz | x | x | | | |
+| rocsparse\_Xroti | x | x | | | |
+| rocsparse\_Xsctr | x | x | | | |
+
+
+#### Level 2
+| Function | single | double | single complex | double complex | half |
+| --- | --- | --- | --- | --- | --- |
+| rocsparse\_Xcoomv | x | x | | | |
+| rocsparse\_Xcsrmv | x | x | | | |
+| rocsparse\_Xellmv | x | x | | | |
+| rocsparse\_Xhybmv | x | x | | | |
+
+
+#### Conversion
+| Function | integer | single | double | single complex | double complex | half |
+| --- | --- | --- | --- | --- | --- | --- |
+| rocsparse\_csr2coo | x | | | | | |
+| rocsparse\_csr2csc_buffer_size | x | | | | | |
+| rocsparse\_Xcsr2csc | | x | x | | | |
+| rocsparse\_csr2ell_width | x | | | | | |
+| rocsparse\_Xcsr2ell | | x | x | | | |
+| rocsparse\_Xcsr2hyb | | x | x | | | |
+| rocsparse\_coo2csr | x | | | | | |
+| rocsparse\_create_identity_permutation | x | | | | | |
+| rocsparse\_csrsort_buffer_size | x | | | | | |
+| rocsparse\_csrsort | x | | | | | |
+| rocsparse\_coosort_buffer_size | x | | | | | |
+| rocsparse\_coosort\_by\_row | x | | | | | |
+| rocsparse\_coosort\_by\_column | x | | | | | |
+
+
+## Additional notes
+
+* The rocSPARSE library is LP64, so ```rocsparse_int`` arguments are 32 bit and ```rocsparse_long```
+  arguments are 64 bit.
+
+* rocSPARSE supports 0 and 1 based indexing. The index base is selected by ```rocsparse_index_base``` type which is either passed as standalone parameter or part of the ```rocsparse_mat_descr``` type.
+
+* Dense vectors are represented with a 1D array stored linearly in memory.
+
+* Sparse vectors are represented with a 1D data array stored linearly in memory that holds all non-zero elements and a 1D indexing array stored linearly in memory that holds the positions of the corresponding non-zero elements.
+
+* The auxiliary functions ```rocsparse_set_pointer``` and ```rocsparse_get_pointer``` are used to set and get the value of the state variable ```rocsparse_pointer_mode```.
+  If ```rocsparse_pointer_mode == rocsparse_pointer_mode_host```, then scalar parameters must be allocated on the host.
+  If ```rocsparse_pointer_mode == rocsparse_pointer_mode_device```, then scalar parameters must be allocated on the device.
+
+  There are two types of scalar parameter:
+  1. Scaling parameters, such as alpha and beta used in e.g. csrmv, coomv, ...
+  2. Scalar results from functions such as doti, dotci, ...
+
+  For scalar parameters such as alpha and beta, memory can be allocated on the host heap or stack, when ```rocsparse_pointer_mode == rocsparse_pointer_mode_host```. The kernel launch is asynchronous, and if the scalar parameter is on the heap, it can be freed after the return from the kernel launch.
+  When ```rocsparse_pointer_mode == rocsparse_pointer_mode_device```, the scalar parameter must not be changed till
+the kernel completes.
+
+  For scalar results, when ```rocsparse_pointer_mode == rocsparse_pointer_mode_host```, then the function blocks the CPU till the GPU has copied the result back to the host. Using ```rocsparse_pointer_mode == rocsparse_pointer_mode_device```, the function will return after the asynchronous launch. Similarly to vector and matrix results, the scalar result is only available when the kernel has completed execution.
