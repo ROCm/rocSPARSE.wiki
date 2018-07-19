@@ -114,7 +114,7 @@ Run the executable with the command
 ROCSPARSE_INSTALL_DIR=$(HOME)/repos/rocSPARSE/build/library-package
 ROCSPARSE_INCLUDE=$(ROCSPARSE_INSTALL_DIR)/include
 ROCSPARSE_LIB_PATH=$(ROCSPARSE_INSTALL_DIR)/lib
-ROCSPARSE_LIB=rocsparse-hcc
+ROCSPARSE_LIB=rocsparse
 HIP_INCLUDE=/opt/rocm/hip/include
 LDFLAGS=-lm -L$(ROCSPARSE_LIB_PATH) -l$(ROCSPARSE_LIB)
 LD=hipcc
