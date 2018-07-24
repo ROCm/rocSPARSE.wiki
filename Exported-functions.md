@@ -8,8 +8,8 @@
 | rocsparse\_add\_stream |
 | rocsparse\_set\_stream |
 | rocsparse\_get\_stream |
-| rocsparse\_set\_pointer_mode |
-| rocsparse\_get\_pointer_mode |
+| rocsparse\_set\_pointer\_mode |
+| rocsparse\_get\_pointer\_mode |
 | rocsparse\_get\_version |
 | rocsparse\_create\_mat\_descr |
 | rocsparse\_destroy\_mat\_descr |
