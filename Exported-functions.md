@@ -42,6 +42,12 @@
 | rocsparse\_Xhybmv | x | x | | | |
 
 
+#### Level 3
+| Function | single | double | single complex | double complex | half |
+| --- | --- | --- | --- | --- | --- |
+| rocsparse\_Xcsrmm | x | x | | | |
+
+
 #### Conversion
 | Function | integer | single | double | single complex | double complex | half |
 | --- | --- | --- | --- | --- | --- | --- |
