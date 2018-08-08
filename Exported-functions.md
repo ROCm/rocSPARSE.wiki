@@ -58,6 +58,8 @@
 | rocsparse\_Xcsr2ell | | x | x | | | |
 | rocsparse\_Xcsr2hyb | | x | x | | | |
 | rocsparse\_coo2csr | x | | | | | |
+| rocsparse\_ell2csr_nnz | x | | | | | |
+| rocsparse\_ell2csr | | x | x | | | |
 | rocsparse\_create_identity_permutation | x | | | | | |
 | rocsparse\_csrsort_buffer_size | x | | | | | |
 | rocsparse\_csrsort | x | | | | | |
