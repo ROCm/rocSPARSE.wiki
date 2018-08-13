@@ -59,13 +59,13 @@
 | rocsparse\_Xcsr2hyb | | x | x | | | |
 | rocsparse\_coo2csr | x | | | | | |
 | rocsparse\_ell2csr_nnz | x | | | | | |
-| rocsparse\_ell2csr | | x | x | | | |
+| rocsparse\_Xell2csr | | x | x | | | |
 | rocsparse\_create_identity_permutation | x | | | | | |
 | rocsparse\_csrsort_buffer_size | x | | | | | |
-| rocsparse\_csrsort | x | | | | | |
+| rocsparse\_Xcsrsort | | x | x | | | |
 | rocsparse\_coosort_buffer_size | x | | | | | |
-| rocsparse\_coosort\_by\_row | x | | | | | |
-| rocsparse\_coosort\_by\_column | x | | | | | |
+| rocsparse\_Xcoosort\_by\_row | | x | x | | | |
+| rocsparse\_Xcoosort\_by\_column | | x | x | | | |
 
 
 ## Additional notes
