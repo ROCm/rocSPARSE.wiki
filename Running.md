@@ -39,7 +39,7 @@ Three environment variables can be set to enable logging:
 2. ROCSPARSE_LOG_TRACE_PATH 
 3. ROCSPARSE_LOG_BENCH_PATH
 
-ROCSPARSE_LAYER is a bit bask as follows:
+ROCSPARSE_LAYER is a bit mask as follows:
 
   * if ROCSPARSE_LAYER is not set, there is no logging
   * if ROCSPARSE_LAYER is set to 1, then there is trace logging
