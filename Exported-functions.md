@@ -91,7 +91,7 @@
 
 ## Additional notes
 
-* The rocSPARSE library is LP64, so ```rocsparse_int`` arguments are 32 bit and ```rocsparse_long```
+* The rocSPARSE library is LP64, so ```rocsparse_int``` arguments are 32 bit and ```rocsparse_long```
   arguments are 64 bit.
 
 * rocSPARSE supports 0 and 1 based indexing. The index base is selected by ```rocsparse_index_base``` type which is either passed as standalone parameter or part of the ```rocsparse_mat_descr``` type.
