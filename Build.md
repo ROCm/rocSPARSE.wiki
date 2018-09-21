@@ -85,7 +85,7 @@ Unfortunately, googletest is not as easy to install. Many distros do not provide
 ```bash
 mkdir -p [ROCSPARSE_BUILD_DIR]/release/deps
 cd [ROCSPARSE_BUILD_DIR]/release/deps
-ccmake -DBUILD_BOOST=OFF [ROCSPARSE_SOURCE]/deps   # assuming boost is installed through package manager as above
+cmake -DBUILD_BOOST=OFF [ROCSPARSE_SOURCE]/deps   # assuming boost is installed through package manager as above
 make -j$(nproc) install
 ```
 
