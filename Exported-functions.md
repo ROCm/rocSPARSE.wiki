@@ -48,6 +48,7 @@
 | rocsparse\_Xcsrmv | x | x | | | |
 | rocsparse\_Xcsrsv\_buffer\_size | x | x | | | |
 | rocsparse\_Xcsrsv\_analysis | x | x | | | |
+| rocsparse\_csrsv\_zero\_pivot | | | | | |
 | rocsparse\_csrsv\_clear | | | | | |
 | rocsparse\_Xcsrsv\_solve | x | x | | | |
 | rocsparse\_Xellmv | x | x | | | |
@@ -63,8 +64,9 @@
 #### Preconditioners
 | Function | single | double | single complex | double complex | half |
 | --- | --- | --- | --- | --- | --- |
-| rocsparse\_Xcsrilu0\_buffer\_size | | | | | |
+| rocsparse\_Xcsrilu0\_buffer\_size | x | x | | | |
 | rocsparse\_Xcsrilu0\_analysis | x | x | | | |
+| rocsparse\_csrilu0\_zero\_pivot | | | | | |
 | rocsparse\_csrilu0\_clear | | | | | |
 | rocsparse\_Xcsrilu0 | x | x | | | |
 
@@ -83,10 +85,10 @@
 | rocsparse\_Xell2csr | x | x | | | |
 | rocsparse\_create_identity_permutation | | | | | |
 | rocsparse\_csrsort_buffer_size | | | | | |
-| rocsparse\_Xcsrsort | x | x | | | |
+| rocsparse\_csrsort | | | | | |
 | rocsparse\_coosort_buffer_size | | | | | |
-| rocsparse\_Xcoosort\_by\_row | x | x | | | |
-| rocsparse\_Xcoosort\_by\_column | x | x | | | |
+| rocsparse\_coosort\_by\_row | | | | | |
+| rocsparse\_coosort\_by\_column | | | | | |
 
 
 ## Additional notes
