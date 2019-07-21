@@ -3,7 +3,7 @@ Before reading this Wiki, it is assumed rocSPARSE with the client applications h
 
 ### Samples
 ```
-cd [BUILD_DIR]/example
+cd [BUILD_DIR]/clients/staging
 ./example-csrmv 1000
 ```
 Example code that calls rocSPARSE csrmv routine.
@@ -11,19 +11,19 @@ Example code that calls rocSPARSE csrmv routine.
 ### Unit tests
 Run tests with the following:
 ```
-cd [BUILD_DIR]/clients/tests
+cd [BUILD_DIR]/clients/staging
 ./rocsparse-test
 ```
 To run specific tests, use --gtest_filter=match where match is a ':'-separated list of wildcard patterns (called the positive patterns) optionally followed by a '-' and another ':'-separated pattern list (called the negative patterns). For example, run coo2csr tests with the following commands:
 ```
-cd [BUILD_DIR]/clients/tests
+cd [BUILD_DIR]/clients/staging
 ./rocsparse-test --gtest_filter=*coo2csr*
 ```
 
 ### Benchmarks
 Run benchmarks with the following commands:
 ```
-cd [BUILD_DIR]/clients/benchmarks
+cd [BUILD_DIR]/clients/staging
 ./rocsparse-bench -h
 ```
 
