@@ -61,6 +61,14 @@
 | rocsparse\_Xcsrmm | x | x | | | |
 
 
+#### Extra
+| Function | single | double | single complex | double complex | half |
+| --- | --- | --- | --- | --- | --- |
+| rocsparse\_Xcsrgemm\_buffer\_size | x | x | | | |
+| rocsparse\_csrgemm\_nnz | | | | | |
+| rocsparse\_Xcsrgemm | x | x | | | |
+
+
 #### Preconditioners
 | Function | single | double | single complex | double complex | half |
 | --- | --- | --- | --- | --- | --- |
@@ -84,6 +92,8 @@
 | rocsparse\_ell2csr_nnz | | | | | |
 | rocsparse\_Xell2csr | x | x | | | |
 | rocsparse\_create_identity_permutation | | | | | |
+| rocsparse\_cscsort\_buffer\_size | | | | | |
+| rocsparse\_cscsort | | | | | |
 | rocsparse\_csrsort_buffer_size | | | | | |
 | rocsparse\_csrsort | | | | | |
 | rocsparse\_coosort_buffer_size | | | | | |
