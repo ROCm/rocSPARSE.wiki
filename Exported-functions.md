@@ -31,52 +31,63 @@
 #### Level 1
 | Function | single | double | single complex | double complex | half |
 | --- | --- | --- | --- | --- | --- |
-| rocsparse\_Xaxpyi | x | x | | | |
-| rocsparse\_Xdoti | x | x | | | |
-| rocsparse\_Xgthr | x | x | | | |
-| rocsparse\_Xgthrz | x | x | | | |
+| rocsparse\_Xaxpyi | x | x | x|x | |
+| rocsparse\_Xdoti | x | x |x |x | |
+| rocsparse\_Xdotci | | | x | x | |
+| rocsparse\_Xgthr | x | x | x|x | |
+| rocsparse\_Xgthrz | x | x | x|x | |
 | rocsparse\_Xroti | x | x | | | |
-| rocsparse\_Xsctr | x | x | | | |
+| rocsparse\_Xsctr | x | x | x|x | |
 
 
 #### Level 2
 | Function | single | double | single complex | double complex | half |
 | --- | --- | --- | --- | --- | --- |
-| rocsparse\_Xcoomv | x | x | | | |
-| rocsparse\_Xcsrmv\_analysis | x | x | | | |
+| rocsparse\_Xcoomv | x | x | x|x | |
+| rocsparse\_Xcsrmv\_analysis | x | x | x|x | |
 | rocsparse\_csrmv\_clear | | | | | |
-| rocsparse\_Xcsrmv | x | x | | | |
-| rocsparse\_Xcsrsv\_buffer\_size | x | x | | | |
-| rocsparse\_Xcsrsv\_analysis | x | x | | | |
+| rocsparse\_Xcsrmv | x | x | x|x | |
+| rocsparse\_Xcsrsv\_buffer\_size | x | x | x|x | |
+| rocsparse\_Xcsrsv\_analysis | x | x |x |x | |
 | rocsparse\_csrsv\_zero\_pivot | | | | | |
 | rocsparse\_csrsv\_clear | | | | | |
-| rocsparse\_Xcsrsv\_solve | x | x | | | |
-| rocsparse\_Xellmv | x | x | | | |
-| rocsparse\_Xhybmv | x | x | | | |
+| rocsparse\_Xcsrsv\_solve | x | x |x |x | |
+| rocsparse\_Xellmv | x | x |x |x | |
+| rocsparse\_Xhybmv | x | x |x |x | |
 
 
 #### Level 3
 | Function | single | double | single complex | double complex | half |
 | --- | --- | --- | --- | --- | --- |
-| rocsparse\_Xcsrmm | x | x | | | |
+| rocsparse\_Xcsrmm | x | x |x |x | |
+| rocsparse\_Xcsrsm\_buffer\_size | x | x | x | x | |
+| rocsparse\_Xcsrsm\_analysis |x|x|x|x||
+| rocsparse\_csrsm\_zero\_pivot ||||||
+| rocsparse\_csrsm\_clear ||||||
+| rocsparse\_csrsm\_solve |x|x|x|x||
 
 
 #### Extra
 | Function | single | double | single complex | double complex | half |
 | --- | --- | --- | --- | --- | --- |
-| rocsparse\_Xcsrgemm\_buffer\_size | x | x | | | |
+| rocsparse\_Xcsrgemm\_buffer\_size | x | x |x |x | |
 | rocsparse\_csrgemm\_nnz | | | | | |
-| rocsparse\_Xcsrgemm | x | x | | | |
+| rocsparse\_Xcsrgemm | x | x |x |x | |
 
 
 #### Preconditioners
 | Function | single | double | single complex | double complex | half |
 | --- | --- | --- | --- | --- | --- |
-| rocsparse\_Xcsrilu0\_buffer\_size | x | x | | | |
-| rocsparse\_Xcsrilu0\_analysis | x | x | | | |
+| rocsparse\_Xcsrilu0\_buffer\_size | x | x | x|x | |
+| rocsparse\_Xcsrilu0\_analysis | x | x | x|x | |
 | rocsparse\_csrilu0\_zero\_pivot | | | | | |
 | rocsparse\_csrilu0\_clear | | | | | |
-| rocsparse\_Xcsrilu0 | x | x | | | |
+| rocsparse\_Xcsrilu0 | x | x | x|x | |
+| rocsparse\_Xcsric0\_buffer\_size | x | x | x| x| |
+| rocsparse\_Xcsric0\_analysis | x | x |x |x | |
+| rocsparse\_csric0\_zero\_pivot | | | | | |
+| rocsparse\_csric0\_clear | | | | | |
+| rocsparse\_Xcsric0 | x | x | x| x| |
 
 
 #### Conversion
@@ -84,13 +95,15 @@
 | --- | --- | --- | --- | --- | --- |
 | rocsparse\_csr2coo | | | | | |
 | rocsparse\_csr2csc_buffer_size | | | | | |
-| rocsparse\_Xcsr2csc | x | x | | | |
+| rocsparse\_Xcsr2csc | x | x |x |x | |
 | rocsparse\_csr2ell_width | | | | | |
-| rocsparse\_Xcsr2ell | x | x | | | |
-| rocsparse\_Xcsr2hyb | x | x | | | |
+| rocsparse\_Xcsr2ell | x | x |x |x | |
+| rocsparse\_Xcsr2hyb | x | x |x |x | |
 | rocsparse\_coo2csr | | | | | |
 | rocsparse\_ell2csr_nnz | | | | | |
-| rocsparse\_Xell2csr | x | x | | | |
+| rocsparse\_Xell2csr | x | x |x |x | |
+| rocsparse\_Xhyb2csr\_buffer\_size |x|x|x|x||
+| rocsparse\_Xhyb2csr |x|x|x|x||
 | rocsparse\_create_identity_permutation | | | | | |
 | rocsparse\_cscsort\_buffer\_size | | | | | |
 | rocsparse\_cscsort | | | | | |
