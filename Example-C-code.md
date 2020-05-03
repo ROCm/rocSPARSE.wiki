@@ -4,6 +4,7 @@
 #include <vector>
 #include <math.h>
 #include <rocsparse.h>
+#include <hip/hip_runtime_api.h>
 
 using namespace std;
 
