@@ -10,6 +10,7 @@
 | rocsparse\_set\_pointer\_mode |
 | rocsparse\_get\_pointer\_mode |
 | rocsparse\_get\_version |
+| rocsparse\_get\_git\_rev |
 | rocsparse\_create\_mat\_descr |
 | rocsparse\_copy\_mat\_descr |
 | rocsparse\_destroy\_mat\_descr |
@@ -43,7 +44,8 @@
 #### Level 2
 | Function | single | double | single complex | double complex | half |
 | --- | --- | --- | --- | --- | --- |
-| rocsparse\_Xcoomv | x | x | x|x | |
+| rocsparse\_Xbsrmv | x | x | x | x | |
+| rocsparse\_Xcoomv | x | x | x | x | |
 | rocsparse\_Xcsrmv\_analysis | x | x | x|x | |
 | rocsparse\_csrmv\_clear | | | | | |
 | rocsparse\_Xcsrmv | x | x | x|x | |
@@ -70,6 +72,8 @@
 #### Extra
 | Function | single | double | single complex | double complex | half |
 | --- | --- | --- | --- | --- | --- |
+| rocsparse\_csrgeam\_nnz | | | | | |
+| rocsparse\_Xcsrgeam | x | x |x |x | |
 | rocsparse\_Xcsrgemm\_buffer\_size | x | x |x |x | |
 | rocsparse\_csrgemm\_nnz | | | | | |
 | rocsparse\_Xcsrgemm | x | x |x |x | |
@@ -99,11 +103,15 @@
 | rocsparse\_csr2ell_width | | | | | |
 | rocsparse\_Xcsr2ell | x | x |x |x | |
 | rocsparse\_Xcsr2hyb | x | x |x |x | |
+| rocsparse\_csr2bsr_nnz | | | | | |
+| rocsparse\_Xcsr2bsr | x | x |x |x | |
 | rocsparse\_coo2csr | | | | | |
 | rocsparse\_ell2csr_nnz | | | | | |
 | rocsparse\_Xell2csr | x | x |x |x | |
 | rocsparse\_Xhyb2csr\_buffer\_size |x|x|x|x||
 | rocsparse\_Xhyb2csr |x|x|x|x||
+| rocsparse\_Xbsr2csr |x|x|x|x||
+| rocsparse\_Xcsr2csr_compress |x|x|x|x||
 | rocsparse\_create_identity_permutation | | | | | |
 | rocsparse\_cscsort\_buffer\_size | | | | | |
 | rocsparse\_cscsort | | | | | |
@@ -112,7 +120,12 @@
 | rocsparse\_coosort_buffer_size | | | | | |
 | rocsparse\_coosort\_by\_row | | | | | |
 | rocsparse\_coosort\_by\_column | | | | | |
-
+| rocsparse\_Xdense2csr |x|x|x|x||
+| rocsparse\_Xdense2csc |x|x|x|x||
+| rocsparse\_Xcsr2dense |x|x|x|x||
+| rocsparse\_Xcsc2dense |x|x|x|x||
+| rocsparse\_Xnnz_compress |x|x|x|x||
+| rocsparse\_Xnnz |x|x|x|x||
 
 ## Additional notes
 
