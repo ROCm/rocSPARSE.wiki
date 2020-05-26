@@ -45,6 +45,11 @@
 | Function | single | double | single complex | double complex | half |
 | --- | --- | --- | --- | --- | --- |
 | rocsparse\_Xbsrmv | x | x | x | x | |
+| rocsparse\_Xbsrsv\_buffer\_size | x | x | x|x | |
+| rocsparse\_Xbsrsv\_analysis | x | x |x |x | |
+| rocsparse\_bsrsv\_zero\_pivot | | | | | |
+| rocsparse\_bsrsv\_clear | | | | | |
+| rocsparse\_Xbsrsv\_solve | x | x |x |x | |
 | rocsparse\_Xcoomv | x | x | x | x | |
 | rocsparse\_Xcsrmv\_analysis | x | x | x|x | |
 | rocsparse\_csrmv\_clear | | | | | |
