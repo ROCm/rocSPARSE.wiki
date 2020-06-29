@@ -96,7 +96,7 @@ int main()
 =================================
 ## Use hipcc Compiler:
 
-The recommended host compiler is [hipcc] (https://github.com/GPUOpen-ProfessionalCompute-Tools/HIP/) (an alias of hcc). 
+The recommended host compiler is [hipcc] (https://github.com/GPUOpen-ProfessionalCompute-Tools/HIP/).
 You may need to add /opt/rocm/bin to your path with the following command:
 ```
 export PATH=$PATH:/opt/rocm/bin
@@ -140,9 +140,9 @@ clean:
 
 Add ``` -D__HIP_PLATFORM_HCC__ -I/opt/rocm/include ``` into your compiler flag.
 Tell g++ your ```librocsparse.so``` PATH (by default in ```/opt/rocm/lib64```)
-and hip_hcc path (by default in ``` /opt/rocm/lib```)
+and libamdhip64 path (by default in ``` /opt/rocm/lib```)
 Tell your rocsparse.h header (by default in /opt/rocm/include)
 
 The whole command is
 
-``` g++ rocsparse_saxpyi_example.cpp  -D__HIP_PLATFORM_HCC__ -I/opt/rocm/include -L/opt/rocm/lib -lhip_hcc -L/opt/rocm/lib 64 -lrocsparse```
+``` g++ rocsparse_saxpyi_example.cpp  -D__HIP_PLATFORM_HCC__ -I/opt/rocm/include -L/opt/rocm/lib -lamdhip64 -L/opt/rocm/lib64 -lrocsparse```
