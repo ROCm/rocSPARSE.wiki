@@ -66,12 +66,14 @@
 #### Level 3
 | Function | single | double | single complex | double complex | half |
 | --- | --- | --- | --- | --- | --- |
+| rocsparse\_Xbsrmm | x | x |x |x | |
 | rocsparse\_Xcsrmm | x | x |x |x | |
 | rocsparse\_Xcsrsm\_buffer\_size | x | x | x | x | |
 | rocsparse\_Xcsrsm\_analysis |x|x|x|x||
 | rocsparse\_csrsm\_zero\_pivot ||||||
 | rocsparse\_csrsm\_clear ||||||
 | rocsparse\_csrsm\_solve |x|x|x|x||
+| rocsparse\_gemmi |x|x|x|x||
 
 
 #### Extra
